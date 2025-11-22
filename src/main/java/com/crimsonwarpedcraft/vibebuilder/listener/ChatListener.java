@@ -1,0 +1,35 @@
+package com.crimsonwarpedcraft.vibebuilder.listener;
+
+import com.crimsonwarpedcraft.vibebuilder.VibeBuilderPlugin;
+import com.crimsonwarpedcraft.vibebuilder.service.ConversationService;
+import io.papermc.paper.event.player.AsyncChatEvent;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+
+import java.util.Optional;
+
+public class ChatListener implements Listener {
+    private final VibeBuilderPlugin plugin;
+    private final ConversationService conversationService;
+
+    public ChatListener(VibeBuilderPlugin plugin, ConversationService conversationService) {
+        this.plugin = plugin;
+        this.conversationService = conversationService;
+    }
+
+    @EventHandler
+    public void onChat(AsyncChatEvent event) {
+        if (!conversationService.hasActiveConversation(event.getPlayer())) return;
+
+        event.setCancelled(true);
+        String message = PlainTextComponentSerializer.plainText().serialize(event.message());
+        
+        Optional<String> finalPrompt = conversationService.handleChat(event.getPlayer(), message);
+        
+        if (finalPrompt.isPresent()) {
+            plugin.startGeneration(event.getPlayer(), finalPrompt.get());
+        }
+    }
+}
+

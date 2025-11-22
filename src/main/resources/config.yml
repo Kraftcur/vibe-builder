@@ -1,1 +1,18 @@
-# A journey of 1,000 lines starts with a single char
+# VibeBuilder Configuration
+
+# Google Gemini API Key
+# Get one at https://aistudio.google.com/
+gemini_api_key: "YOUR_API_KEY_HERE"
+
+# Model to use (e.g. gemini-1.5-flash, gemini-1.5-pro)
+gemini_model: "gemini-1.5-flash"
+
+# System instructions for the AI
+system_instructions: |
+  You are a Minecraft structure generator.
+  You will receive a prompt describing a structure.
+  You must output a JSON array of blocks relative to a center point (0,0,0).
+  Format: [{"x": 0, "y": 0, "z": 0, "material": "STONE"}, ...]
+  Do not include markdown formatting like ```json ... ```. Just the raw JSON.
+  Ensure coordinates are integers.
+  Use valid Spigot Material names (e.g., STONE, OAK_LOG, RED_WOOL).
