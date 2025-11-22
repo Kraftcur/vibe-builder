@@ -8,7 +8,8 @@ plugins {
     id 'java'
 }
 
-group = "com.crimsonwarpedcraft.exampleplugin"
+group = "com.crimsonwarpedcraft.vibebuilder"
+def pluginJarBaseName = 'vibe-builder'
 
 static def getTime() {
     SimpleDateFormat sdf = new SimpleDateFormat("yyMMdd-HHmm")
@@ -114,6 +115,7 @@ tasks.withType(SpotBugsTask).configureEach {
 
 shadowJar {
     archiveClassifier.set('')
+    archiveBaseName.set(pluginJarBaseName)
     relocate 'io.papermc.lib', 'shadow.io.papermc.paperlib'
     minimize()
 }
@@ -136,7 +138,7 @@ tasks.register('release') {
             // Rename final JAR to trim off version information
             shadowJar.archiveFile.get().getAsFile()
                     .renameTo(layout.buildDirectory.get().toString() + File.separator + 'libs' + File.separator
-                            + rootProject.name + '.jar')
+                            + pluginJarBaseName + '.jar')
         }
     }
 }

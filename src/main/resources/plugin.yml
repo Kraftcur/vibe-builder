@@ -1,20 +1,14 @@
-main: ${PACKAGE}.${NAME}
-name: ${NAME}
+main: com.crimsonwarpedcraft.vibebuilder.VibeBuilderPlugin
+name: VibeBuilder
 version: "${VERSION}"
-api-version: "1.21.1"
-author: AUTHOR
-description: DESCRIPTION
+api-version: "1.21"
+author: VibeBuilder Team
+description: Gen AI Minecraft Structure Generator
 commands:
-  ex:
-    description: Base command for EXAMPLE
-    usage: "For a list of commands, type /ex help"
-    aliases: example
+  vibe:
+    description: Main command for VibeBuilder
+    usage: /vibe <wand|build>
 permissions:
-  example.test:
-    description: DESCRIPTION
-    default: true
-  example.*:
-    description: Grants all other permissions
-    default: false
-    children:
-      example.test: true
+  vibebuilder.use:
+    description: Allows using VibeBuilder
+    default: op
