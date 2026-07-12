@@ -3,12 +3,15 @@ package com.crimsonwarpedcraft.vibebuilder.listener;
 import com.crimsonwarpedcraft.vibebuilder.VibeBuilderPlugin;
 import com.crimsonwarpedcraft.vibebuilder.service.ConversationService;
 import io.papermc.paper.event.player.AsyncChatEvent;
+import java.util.Optional;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 
-import java.util.Optional;
-
+/**
+ * Routes chat messages into an active build conversation instead of public
+ * chat, and kicks off generation once the conversation completes.
+ */
 public class ChatListener implements Listener {
     private final VibeBuilderPlugin plugin;
     private final ConversationService conversationService;
@@ -20,16 +23,16 @@ public class ChatListener implements Listener {
 
     @EventHandler
     public void onChat(AsyncChatEvent event) {
-        if (!conversationService.hasActiveConversation(event.getPlayer())) return;
+        if (!conversationService.hasActiveConversation(event.getPlayer())) {
+            return;
+        }
 
         event.setCancelled(true);
         String message = PlainTextComponentSerializer.plainText().serialize(event.message());
-        
-        Optional<String> finalPrompt = conversationService.handleChat(event.getPlayer(), message);
-        
-        if (finalPrompt.isPresent()) {
-            plugin.startGeneration(event.getPlayer(), finalPrompt.get());
-        }
+
+        Optional<ConversationService.BuildRequest> request =
+                conversationService.handleChat(event.getPlayer(), message);
+
+        request.ifPresent(r -> plugin.startGeneration(event.getPlayer(), r));
     }
 }
-

@@ -7,8 +7,19 @@ description: Gen AI Minecraft Structure Generator
 commands:
   vibe:
     description: Main command for VibeBuilder
-    usage: /vibe <wand|build>
+    usage: /vibe <wand|build|styles|undo|cancel|reload|help>
+    aliases: [vb]
+    permission: vibebuilder.use
 permissions:
   vibebuilder.use:
     description: Allows using VibeBuilder
     default: op
+  vibebuilder.reload:
+    description: Allows reloading the VibeBuilder config
+    default: op
+  vibebuilder.*:
+    description: All VibeBuilder permissions
+    default: false
+    children:
+      vibebuilder.use: true
+      vibebuilder.reload: true
